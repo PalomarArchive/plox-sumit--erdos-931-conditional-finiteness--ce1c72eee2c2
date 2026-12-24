@@ -1,0 +1,64 @@
+name: Palomar Comparator proof-only review
+# One approved branch-specific standard runner proof verification. No human author attestation or registry submission.
+"on":
+  push:
+    branches: [palomar-review]
+    paths: ['.github/workflows/palomar-comparator.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    if: github.repository == 'plox-sumit/erdos-931-conditional-finiteness' && github.ref == 'refs/heads/palomar-review'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Require immutable Lean and Mathlib pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(tr -d '[:space:]' < lean-toolchain)" = 'leanprover/lean4:v4.36.0'
+          python3 - <<'PY'
+          import json
+          m=json.load(open('lake-manifest.json'))
+          mathlib=next(p for p in m['packages'] if p['name']=='mathlib')
+          assert mathlib['rev']=='fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+          assert mathlib['url']=='https://github.com/leanprover-community/mathlib4.git'
+          assert len(m['packages'])==9
+          PY
+      - name: Install bubblewrap on ephemeral runner and require functioning sandbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends bubblewrap
+          bwrap --unshare-user --unshare-net --ro-bind / / --proc /proc --dev /dev /bin/true
+      - name: Set up pinned Lean (no cache or build yet)
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Confirm committed manifest matches Lake-generated dependency lock
+        shell: bash
+        run: |
+          set -euo pipefail
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          git diff --exit-code -- lake-manifest.json
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+      - name: Fetch official Comparator script by immutable revision and verify exact Git blob
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p scripts
+          curl --fail --silent --show-error --location --proto '=https' \
+            https://raw.githubusercontent.com/PalomarRegistry/PalomarTemplate/40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6/scripts/verify-comparator.sh \
+            --output scripts/verify-comparator.sh
+          test "$(git hash-object scripts/verify-comparator.sh)" = 2175ef098878f9d01749f2f8a82e6179c1af8426
+          bash scripts/verify-comparator.sh
