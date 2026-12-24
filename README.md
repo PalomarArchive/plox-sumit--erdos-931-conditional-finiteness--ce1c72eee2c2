@@ -46,14 +46,31 @@ Stewart–Yu is a proved external result, not the abc conjecture and not a theor
 ## Verification and reproduction
 
 - Lean 4.36.0.
-- Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
-- From the repository root, with elan and git installed:
+- Mathlib commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+- From the root of the checked-out commit, in a Linux environment with Git, elan, Python 3, curl and bubblewrap (`bwrap`) installed:
 
-      lake update
-      lake exe cache get
-      lake env lean StewartYuFiniteBox.lean
+```sh
+# Confirm the committed dependency lock, and then build the stated modules.
+MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+git diff --exit-code -- lake-manifest.json lean-toolchain
+lake exe cache get
+lake build Challenge
+lake build Solution
+lake env lean Challenge.lean
+lake env lean Solution.lean
 
-The file prints axioms for exists_small_pair, uniform_log_bound, log_gap_bound and finite_box. The expected dependencies are the standard Lean foundations propext, Classical.choice, Quot.sound. There is no sorry, sorryAx, native_decide or custom axiom. See verification.txt for the local kernel check. The external assumption is visible in the declaration; it is not an axiom.
+# Reproduce Comparator using the exact script pinned by this branch's CI.
+mkdir -p scripts
+curl --fail --silent --show-error --location --proto '=https' \
+  https://raw.githubusercontent.com/PalomarRegistry/PalomarTemplate/40509cb5b9a2721d6b662ad4f44dcb59e1b7d3b6/scripts/verify-comparator.sh \
+  --output scripts/verify-comparator.sh
+test "$(git hash-object scripts/verify-comparator.sh)" = 2175ef098878f9d01749f2f8a82e6179c1af8426
+bash scripts/verify-comparator.sh
+```
+
+The script reads the selected `comparator.json`, constructs the protected configuration for the bundled NanoDa and con-ron kernel tools, and invokes `lake comparator --config` with that configuration. A native Lean check is useful but not a substitute for Comparator (the latter requires Linux sandbox support). The challenge's intentional placeholder is permitted only in `Challenge.lean`; `Solution.lean` contains the full proof and its four reported axiom sets are limited to `propext`, `Classical.choice`, and `Quot.sound`. The external Stewart–Yu input remains an explicit theorem premise.
+
+The exact previously submitted commit `0d3156d9928e9a87543207868f3207df308f491a` passed Palomar [mechanical verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51636735540) and Challenge rendering. Its automated editorial review requested consistent licensing, current reproduction instructions, and a related-formalization reference. The present correction changes the accompanying documents, licensing scope, metadata, and verification-trigger paths, not the Challenge, Solution, Comparator selection, Lean version, or dependency lock. It is prepared with the responsible maintainer's explicit approval for corrected resubmission. Verification of this corrected commit is a separate check; no new run, editorial clearance, registration, or human peer review is claimed here. See [verification.txt](verification.txt) for the previous native checks and the prior pinned run.
 
 ## Sources and scope
 
@@ -64,13 +81,10 @@ The file prints axioms for exists_small_pair, uniform_log_bound, log_gap_bound a
 
 This is AI-assisted mathematical research, with an independent review of the reduction and a Lean kernel check. It does not assert research priority, peer review, or a solution of Erdős #931. It intentionally excludes the ongoing experimental proofs and other conjectures.
 
-## Private Palomar preparation
+## Relation to the earlier formalization
 
-This draft splits the existing conditional finite-box result into `Challenge.lean` (a deliberate statement hole) and `Solution.lean` (proof). No new mathematical result or unpublished research is included. `comparator.json` lists the statement and all three definitions that it depends on. The source dependency is pinned as in the original public proof. The draft manifest reproduces the dependency pins from the matching Mathlib checkout; it must be regenerated/confirmed with Lake before public submission.
-
-Run `lake build Solution`, `lake build Challenge`, then run the official `scripts/verify-comparator.sh` from the Palomar starter repository in a Linux environment, which runs `lake comparator --config <generated configuration>` using the toolchain's bundled independent kernels; Windows native verification is not a substitute for Comparator. License scopes have been selected locally (Apache-2.0 Lean code and CC BY 4.0 write-up); Palomar mixed-scope licence acceptance, any upstream CLA, explicit submission permission and a public immutable commit remain pending. No external submission or acceptance of terms has occurred.
-
+This Challenge/Solution port separates the already-public [StewartYuFiniteBox.lean proof at commit `2d88372df16e7a813fda65f0830907e5764f209d`](https://github.com/plox-sumit/erdos-931-conditional-finiteness/blob/2d88372df16e7a813fda65f0830907e5764f209d/StewartYuFiniteBox.lean) into the statement with an intentional hole and the complete solution, preserving its mathematical theorem, exact premises and proof. Comparator selects `Dot931SY.finite_box` and its three definitions (`block`, `rad`, `SY24`). The correction is editorial and does not introduce a new mathematical claim.
 
 ## Attribution and licensing
 
-Prepared by Sumit Kumar Jha (2026), with substantive AI assistance (OpenAI ChatGPT/Codex and Claude review). The Lean code and supporting project configuration are licensed Apache-2.0; the authored explanatory write-up in this README is licensed CC BY 4.0. See [`LICENSE-SCOPE.md`](LICENSE-SCOPE.md), [`LICENSE`](LICENSE), [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt), and [`NOTICE`](NOTICE). Licenses apply only to rights actually held and do not claim ownership of mathematical facts, third-party works or AI-generated material beyond applicable rights. No priority, source-author endorsement or independent human peer review is claimed.
+Prepared by Sumit Kumar Jha (2026), with substantive AI assistance (OpenAI ChatGPT/Codex and Claude review). The authored material in this submitted repository snapshot, including its Lean source, configuration and explanatory README, is licensed under Apache-2.0 to the extent of the rights held by the contributor. See [LICENSE](LICENSE), [LICENSE-SCOPE.md](LICENSE-SCOPE.md) and [NOTICE](NOTICE). Dependencies and cited third-party sources retain their own terms. No claim of ownership of mathematical facts, third-party works, or AI-generated material beyond applicable rights is made. This snapshot-specific license does not withdraw permissions previously granted on earlier public versions. No priority, source-author endorsement or independent human peer review is claimed.

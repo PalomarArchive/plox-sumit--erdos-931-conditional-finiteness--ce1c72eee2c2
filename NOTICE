@@ -11,4 +11,4 @@ Prior sources (mathematical references, not relicensed by this project):
 - Formal Conjectures authors, Erdos #931, https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/931.lean (problem context; unchanged open conjecture).
 - Lean and Mathlib contributors. Dependencies keep their own licences.
 
-The previously published CP6 source is at immutable commit 2d88372df16e7a813fda65f0830907e5764f209d, https://github.com/plox-sumit/erdos-931-conditional-finiteness. This local licensed copy has not been published or submitted.
+The previously published CP6 source is at immutable commit 2d88372df16e7a813fda65f0830907e5764f209d, https://github.com/plox-sumit/erdos-931-conditional-finiteness. The current submitted-snapshot license is Apache-2.0, to the extent of rights held, as described in LICENSE and LICENSE-SCOPE.md. The prior submission passed mechanical verification and Challenge rendering; the corrected snapshot is separately authorized for resubmission. Earlier published versions and grants remain unchanged.

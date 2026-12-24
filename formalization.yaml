@@ -1,4 +1,4 @@
-# PRIVATE LICENSED DRAFT; Palomar split-scope acceptance and submission approval remain pending.
+# Palomar editorial correction; Apache-2.0 for this submitted snapshot.
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
@@ -22,7 +22,7 @@ sources:
     authors: ["Sumit Kumar Jha"]
     location: "https://github.com/plox-sumit/erdos-931-conditional-finiteness/blob/2d88372df16e7a813fda65f0830907e5764f209d/StewartYuFiniteBox.lean"
     relationship: formalizes
-    note: "This candidate repackages the already-public finite-box proof without enlarging its theorem or premises. No priority claim is made."
+    note: "This port repackages the already-public finite-box proof without enlarging its theorem or premises. No priority claim is made."
   - title: "On the abc conjecture, II"
     type: paper
     authors: ["C. L. Stewart", "Kunrui Yu"]
@@ -47,6 +47,10 @@ sources:
     location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/931.lean"
     relationship: background
     note: "The open target gives the context; the conditional finite-box theorem is not a solution to that target."
+related_formalizations:
+  - id: "https://github.com/plox-sumit/erdos-931-conditional-finiteness/blob/2d88372df16e7a813fda65f0830907e5764f209d/StewartYuFiniteBox.lean"
+    relationship: adapts
+    note: "Port of the earlier pinned public Lean development by Sumit Kumar Jha into the Challenge/Solution module layout. The theorem finite_box, its typed Stewart-Yu and separation premises, and proof are preserved; no new mathematical result is asserted."
 status:
   scope: >-
     The Lean proof derives the finite box from explicit positive constants A,C,
@@ -79,7 +83,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers: []
-  notes: "AI-assisted independent mathematical and formal checks; no external human peer review or source-author endorsement is claimed. Native Lean 4.36.0 recompiled both modules; Solution axiom scan reports only standard axioms. Exact statement and definition text matched. Comparator and Palomar license acceptance are pending."
+  notes: "AI-assisted independent mathematical and formal checks; no external human peer review or source-author endorsement is claimed. Native Lean 4.36.0 recompiled both modules; Solution axiom scan reports only standard axioms. Exact statement and definition text matched. The previous exact submitted commit 0d3156d9928e9a87543207868f3207df308f491a passed Palomar mechanical verification (https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51636735540) and Challenge rendering. The automated editorial review required licensing and documentation corrections. The responsible maintainer authorized this corrected submission; proof, statement, Comparator selection and dependency pins are unchanged. Verification of the corrected commit and registration are separate steps."
 alignment:
   namespace: Dot931SY
   statements:

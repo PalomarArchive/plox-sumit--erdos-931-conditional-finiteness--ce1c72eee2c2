@@ -1,4 +1,4 @@
-PRIVATE CANDIDATE - native validation only, no online submission.
+Historical native validation of the port before its first Palomar submission.
 Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (local checkout HEAD verified).
 Source commit 2d88372df16e7a813fda65f0830907e5764f209d, file Git blob e2df69a24b51cfd3b75b6d08aec26b0762c83d1a (local bytes matched GitHub).
 Challenge.lean: 36 lines, native Lean -j1 exit 0; intentional statement sorry only.
@@ -9,6 +9,8 @@ Lean #print axioms outputs:
 'Dot931SY.uniform_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Dot931SY.log_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Dot931SY.finite_box' depends on axioms: [propext, Classical.choice, Quot.sound]
-Comparator, allowlist, complete manifest regeneration and owner-selected license are pending. Neither the Stewart-Yu analytic result nor the prime-gap conjecture is proved here.
+The later online verification of the exact commit 0d3156d9928e9a87543207868f3207df308f491a passed the Palomar mechanical workflow and Challenge rendering. Neither the Stewart-Yu analytic result nor the prime-gap conjecture is proved here.
 
-The metadata YAML parsed successfully and independently validated with zero errors against the official v0.4 schema. Separate license-policy gate intentionally pending. Native lake comparator --help exists and confirms bwrap requirement; no bwrap on this Windows installation.
+The metadata YAML parsed successfully and independently validated with zero errors against the official v0.4 schema. At the native-check stage Comparator required bwrap, which was absent on that Windows installation. The exact previously submitted commit uses the committed dependency manifest and pinned Linux verification workflow.
+
+Prior successful Palomar verification: https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/51636735540 (exact submitted commit 0d3156d9928e9a87543207868f3207df308f491a, comparator.json). The subsequent automated editorial review identified license and documentation changes, not a failed mechanical check. The maintainer approved the corrected Apache-2.0 snapshot and resubmission. The corrected commit's proof source, Comparator configuration, toolchain and dependency manifest are unchanged. Verification of that corrected commit and registration remain separate steps; no new success is asserted.
