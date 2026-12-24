@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-          git diff --exit-code -- lake-manifest.json
+          git diff --exit-code -- lake-manifest.json lean-toolchain
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
       - name: Fetch official Comparator script by immutable revision and verify exact Git blob
         shell: bash
