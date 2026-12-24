@@ -1,6 +1,6 @@
-name = "erdos931_conditional_finiteness"
+name = "erdos931_palomar_draft"
 version = "0.1.0"
-defaultTargets = ["StewartYuFiniteBox"]
+defaultTargets = ["Solution"]
 
 [[require]]
 name = "mathlib"
@@ -8,4 +8,7 @@ git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
-name = "StewartYuFiniteBox"
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

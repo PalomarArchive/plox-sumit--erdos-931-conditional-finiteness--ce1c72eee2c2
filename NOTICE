@@ -1,0 +1,14 @@
+Erdos #931: uniform conditional finiteness under a Cramer-type gap bound
+Author and responsible maintainer: Sumit Kumar Jha (2026).
+Copyright (c) 2026 Sumit Kumar Jha, solely to the extent of copyright and other licensable rights held in this contribution.
+
+This project was prepared with substantive AI assistance: OpenAI ChatGPT/Codex contributed to mathematical development, Lean proof engineering and verification; Anthropic Claude contributed independent AI-assisted review. Exact individual model identifiers and model-specific contributions were not consistently tracked. No claim is made to ownership of underlying mathematical facts, theorems, methods, third-party works, or AI-generated material beyond applicable rights. No source-author endorsement, independent human peer review, novelty or priority is asserted.
+
+Prior sources (mathematical references, not relicensed by this project):
+- C. L. Stewart and Kunrui Yu, On the abc conjecture, II, Duke Math. J. 108 (2001), 169-181, Theorem 2 corollary p.171. The analytic estimate is supplied to Lean as an explicit premise.
+- Sunay Venkat, Equal prime divisors in disjoint blocks of consecutive integers, section 6.1, https://hexagonmath.org/pdf/2611.00599v1 (fixed-length related result and approach).
+- Noah Lebowitz-Lockard, On pairs of consecutive sequences with the same radicals, https://arxiv.org/abs/2507.09899 (related adjacent-pair radical averaging).
+- Formal Conjectures authors, Erdos #931, https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/931.lean (problem context; unchanged open conjecture).
+- Lean and Mathlib contributors. Dependencies keep their own licences.
+
+The previously published CP6 source is at immutable commit 2d88372df16e7a813fda65f0830907e5764f209d, https://github.com/plox-sumit/erdos-931-conditional-finiteness. This local licensed copy has not been published or submitted.

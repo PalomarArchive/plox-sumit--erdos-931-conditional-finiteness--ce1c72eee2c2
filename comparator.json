@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Dot931SY.finite_box"
+  ],
+  "definition_names": [
+    "Dot931SY.block",
+    "Dot931SY.rad",
+    "Dot931SY.SY24"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

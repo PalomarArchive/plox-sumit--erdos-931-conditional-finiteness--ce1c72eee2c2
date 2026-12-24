@@ -1,0 +1,91 @@
+# PRIVATE LICENSED DRAFT; Palomar split-scope acceptance and submission approval remain pending.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Erdős #931: uniform conditional finiteness under a Cramér-type gap bound"
+  description: >-
+    A uniform finite box for the earlier start, separation, and both lengths of
+    two nonoverlapping equal-prime-support blocks, given a specialized
+    Stewart-Yu estimate and a logarithmic separation bound. Neither the full
+    exists_prime conjecture nor the Cramér-type gap bound is proved.
+  authors: ["Sumit Kumar Jha"]
+  responsible_maintainers: ["Sumit Kumar Jha"]
+  license: "Apache-2.0"
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11D75", "11N05"]
+sources:
+  - title: "Erdős #931: uniform conditional finiteness under a Cramér-type gap bound"
+    type: formalization
+    authors: ["Sumit Kumar Jha"]
+    location: "https://github.com/plox-sumit/erdos-931-conditional-finiteness/blob/2d88372df16e7a813fda65f0830907e5764f209d/StewartYuFiniteBox.lean"
+    relationship: formalizes
+    note: "This candidate repackages the already-public finite-box proof without enlarging its theorem or premises. No priority claim is made."
+  - title: "On the abc conjecture, II"
+    type: paper
+    authors: ["C. L. Stewart", "Kunrui Yu"]
+    id: "doi:10.1215/S0012-7094-01-10815-6"
+    location: "Duke Math. J. 108 (2001), 169–181; Theorem 2 corollary, p.171. https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/s0012-7094-01-10815-6.pdf"
+    relationship: background
+    note: "External theorem at epsilon=1/24 for (1,x,x+1); its consequence is an explicit SY24 premise, not a formally proved estimate."
+  - title: "Equal prime divisors in disjoint blocks of consecutive integers"
+    type: paper
+    authors: ["Sunay Venkat"]
+    location: "https://hexagonmath.org/pdf/2611.00599v1"
+    relationship: background
+    note: "Section 6.1 has the earlier fixed-length Stewart-Yu polylogarithmic separation argument; this result uses a uniform length-independent bound."
+  - title: "On pairs of consecutive sequences with the same radicals"
+    type: paper
+    authors: ["Noah Lebowitz-Lockard"]
+    location: "https://arxiv.org/abs/2507.09899"
+    relationship: background
+    note: "Related adjacent-pair radical averaging for term-by-term radical equality; no priority claim is made."
+  - title: "Erdős Problem #931, exists_prime variant"
+    type: formalization
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/931.lean"
+    relationship: background
+    note: "The open target gives the context; the conditional finite-box theorem is not a solution to that target."
+status:
+  scope: >-
+    The Lean proof derives the finite box from explicit positive constants A,C,
+    SY24 C, equal prime support, 3≤L≤K≤D, and D≤A(log(n+1))². Neither
+    Stewart-Yu's analytic theorem nor Cramér's gap bound nor the connection
+    from a prime-free interval to the latter is formalized in this module.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Dot931SY.finite_box
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+      literature_dependencies:
+        - statement: "SY24 C is a specialization of the Theorem 2 corollary, supplied explicitly as a theorem premise."
+          source: "On the abc conjecture, II"
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT/Codex", "Anthropic Claude (independent AI review)"]
+      framework: "AI-assisted Lean development and independent checks"
+      tool_setup: "Lean 4.36.0, Mathlib, local Lean kernel and AI-assisted iterative proof and review"
+      prompting_notes: "Check exact mathematical statements, explicit assumptions, and standard axioms."
+  spend_usd: "not tracked"
+  notes: "AI assistance was substantive; human author directed the project. Exact model identifiers and time/cost are not claimed."
+fidelity:
+  divergences: "The original problem asks whether every admissible pair has an intervening prime. This is only a conditional finiteness result. The analytic and prime-gap inputs remain explicit assumptions."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "AI-assisted independent mathematical and formal checks; no external human peer review or source-author endorsement is claimed. Native Lean 4.36.0 recompiled both modules; Solution axiom scan reports only standard axioms. Exact statement and definition text matched. Comparator and Palomar license acceptance are pending."
+alignment:
+  namespace: Dot931SY
+  statements:
+    - source: "Already-public StewartYuFiniteBox.lean, finite_box"
+      lean: Dot931SY.finite_box
+      module: Solution
+      status: proved
+      note: "Statement is reproduced exactly across Challenge and Solution; the original kernel-checked proof is ported to the module system."
+acknowledgements: "Lean and Mathlib developers; Stewart and Yu; Venkat; Lebowitz-Lockard; AI assistance disclosed above."

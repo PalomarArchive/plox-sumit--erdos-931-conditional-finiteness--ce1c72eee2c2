@@ -2,3 +2,9 @@
 *.olean
 *.ilean
 *.trace
+
+*.olean.*
+*.ir
+*.ir.sig
+*-check.log
+SUBMISSION-PENDING.md

@@ -1,31 +1,14 @@
-Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Command: lean -j1 StewartYuFiniteBox.lean (local Mathlib LEAN_PATH)
-Exit status: 0
-StewartYuFiniteBox.lean:102:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
-StewartYuFiniteBox.lean:109:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
-StewartYuFiniteBox.lean:145:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
-
-Hint: Replace the deprecated name:
-  i╠╡f╠╡_╠╡p╠╡o╠╡s╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓l╠▓e╠▓f╠▓t╠▓
-StewartYuFiniteBox.lean:149:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
-
-Hint: Replace the deprecated name:
-  i╠╡f╠╡_╠╡n╠╡e╠╡g╠╡i╠▓t╠▓e╠▓_╠▓e╠▓q╠▓_╠▓r╠▓i╠▓g╠▓h╠▓t╠▓
-StewartYuFiniteBox.lean:257:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
+PRIVATE CANDIDATE - native validation only, no online submission.
+Lean 4.36.0; Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (local checkout HEAD verified).
+Source commit 2d88372df16e7a813fda65f0830907e5764f209d, file Git blob e2df69a24b51cfd3b75b6d08aec26b0762c83d1a (local bytes matched GitHub).
+Challenge.lean: 36 lines, native Lean -j1 exit 0; intentional statement sorry only.
+Solution.lean: 374 lines, native Lean -j1 exit 0; five deprecation warnings (if_pos, if_neg, push_neg); no sorry.
+All advertised definition bodies and theorem statement text compared byte-for-byte after newline normalization. Solution proof text exactly matches original after removal of module/public-visibility wrapper and two added definition docstrings.
+Lean #print axioms outputs:
 'Dot931SY.exists_small_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Dot931SY.uniform_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Dot931SY.log_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Dot931SY.finite_box' depends on axioms: [propext, Classical.choice, Quot.sound]
-SHA256 StewartYuFiniteBox.lean: acdf2ed249cc2cc0fa5c3fa8c04de5366affa19bdf17b841f35b6cc75fa4515b
+Comparator, allowlist, complete manifest regeneration and owner-selected license are pending. Neither the Stewart-Yu analytic result nor the prime-gap conjecture is proved here.
+
+The metadata YAML parsed successfully and independently validated with zero errors against the official v0.4 schema. Separate license-policy gate intentionally pending. Native lake comparator --help exists and confirms bwrap requirement; no bwrap on this Windows installation.

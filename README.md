@@ -63,3 +63,14 @@ The file prints axioms for exists_small_pair, uniform_log_bound, log_gap_bound a
 - H. Cramér, *On the order of magnitude of the difference between consecutive prime numbers*, Acta Arithmetica 2 (1936), 23–46. This is the origin of the type of gap hypothesis used above.
 
 This is AI-assisted mathematical research, with an independent review of the reduction and a Lean kernel check. It does not assert research priority, peer review, or a solution of Erdős #931. It intentionally excludes the ongoing experimental proofs and other conjectures.
+
+## Private Palomar preparation
+
+This draft splits the existing conditional finite-box result into `Challenge.lean` (a deliberate statement hole) and `Solution.lean` (proof). No new mathematical result or unpublished research is included. `comparator.json` lists the statement and all three definitions that it depends on. The source dependency is pinned as in the original public proof. The draft manifest reproduces the dependency pins from the matching Mathlib checkout; it must be regenerated/confirmed with Lake before public submission.
+
+Run `lake build Solution`, `lake build Challenge`, then run the official `scripts/verify-comparator.sh` from the Palomar starter repository in a Linux environment, which runs `lake comparator --config <generated configuration>` using the toolchain's bundled independent kernels; Windows native verification is not a substitute for Comparator. License scopes have been selected locally (Apache-2.0 Lean code and CC BY 4.0 write-up); Palomar mixed-scope licence acceptance, any upstream CLA, explicit submission permission and a public immutable commit remain pending. No external submission or acceptance of terms has occurred.
+
+
+## Attribution and licensing
+
+Prepared by Sumit Kumar Jha (2026), with substantive AI assistance (OpenAI ChatGPT/Codex and Claude review). The Lean code and supporting project configuration are licensed Apache-2.0; the authored explanatory write-up in this README is licensed CC BY 4.0. See [`LICENSE-SCOPE.md`](LICENSE-SCOPE.md), [`LICENSE`](LICENSE), [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt), and [`NOTICE`](NOTICE). Licenses apply only to rights actually held and do not claim ownership of mathematical facts, third-party works or AI-generated material beyond applicable rights. No priority, source-author endorsement or independent human peer review is claimed.
